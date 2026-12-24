@@ -4,7 +4,7 @@
 
 [独立插件 · PlayerAbilities](https://github.com/Xocks/CS2-PlayerAbilities)（需另装 / separate install） · [开发日志 / Changelog](CHANGELOG.md)
 
-**1.1.0** 已内置个人技能面板。从「玩家管理 → 打开技能面板」进入。[服务端插件 0.5.0](https://github.com/Xocks/CS2-PlayerAbilities/releases/tag/v0.5.0) 需另装。The manager is included. Install the server plugin separately.
+**1.1.0** 已内置个人技能面板。从「玩家管理 → 打开技能面板」进入。[服务端插件 0.5.1](https://github.com/Xocks/CS2-PlayerAbilities/releases/tag/v0.5.1) 需另装。The manager is included. Install the server plugin separately.
 
 🌐 **[自动识别语言的下载页 · Download in your language](https://xocks.github.io/CS2-Harbor/)**
 

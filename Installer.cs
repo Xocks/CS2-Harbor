@@ -8,7 +8,7 @@ using System.Net.NetworkInformation;
 using System.Linq;
 using System.Threading;
 [assembly:AssemblyTitle("CS2 Harbor Setup")]
-[assembly:AssemblyVersion("1.1.0.0")]
+[assembly:AssemblyVersion("1.1.1.0")]
 
 class Installer {
     static string L(string cn,string en){

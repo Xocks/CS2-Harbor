@@ -1,5 +1,11 @@
 # 2026-12-24 · CS2 Harbor 开发小结
 
+## 1.1.1 · 插件下载入口
+
+玩家管理和教程已指向 [PlayerAbilities 0.5.1](https://github.com/Xocks/CS2-PlayerAbilities/releases/tag/v0.5.1)。本次修订涉及变色轮廓、第三人称和血条。已安装 1.1.0 的用户只需停服替换插件 DLL，面板保持兼容。实际画面待进服确认。
+
+Harbor 1.1.1 links to PlayerAbilities 0.5.1. Existing 1.1.0 users can keep their manager and replace the server DLL with the server stopped.
+
 ## 1.1.0 · 个人技能面板
 
 「玩家管理」可直接打开独立窗口，选择在线玩家、设置 16 项技能、保存预设和核对应用结果。安装包包含面板。需要另外安装 [PlayerAbilities 0.5.0](https://github.com/Xocks/CS2-PlayerAbilities/releases/tag/v0.5.0) 服务端插件。插件也提供独立 EXE。已编译并检查打包内容，未进行游戏实测。
