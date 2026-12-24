@@ -35,7 +35,7 @@ if(!Regex.IsMatch(a.Text.Trim(),@"\A(?:[a-fA-F0-9]{32})?\z")||!Regex.IsMatch(b.T
 Save("steam.bin",a.Text.Trim());Save("room.bin",b.Text);f.Close();};
 f.AcceptButton=ok;Application.Run(f);}
 static void Launch(string[] a){
-var exe=a[1];var dir=Path.GetDirectoryName(exe);var name=a[2];var port=int.Parse(a[3]);var max=int.Parse(a[4]);var pw=a[5]=="1"?Read("room.bin"):"";var key=Read("steam.bin");
+var exe=a[1];var dir=Path.GetDirectoryName(exe);var name=a[2];var port=int.Parse(a[3]);var max=int.Parse(a[4]);var pw=a[5]=="1"?Read("room.bin"):"";var lan=a.Length>7&&a[7]=="lan";var key=lan?"":Read("steam.bin");
 if((a[5]=="1"&&pw=="")||!Regex.IsMatch(name,@"\A[\p{L}\p{N} ._-]{1,48}\z"))throw new Exception();
 string tag="csp_"+Guid.NewGuid().ToString("N"),file=Path.GetFullPath(Path.Combine(dir,@"..\..\csgo\cfg",tag+".cfg"));
 var acl=new FileSecurity();acl.SetAccessRuleProtection(true,false);acl.AddAccessRule(new FileSystemAccessRule(WindowsIdentity.GetCurrent().User,FileSystemRights.FullControl,AccessControlType.Allow));
@@ -44,19 +44,20 @@ using(var fs=new FileStream(file,FileMode.CreateNew,FileSystemRights.FullControl
 string cfg="hostname \""+name+"\"\nsv_password \""+pw+"\"\nrcon_password \"\"\ntv_enable 0\nsv_cheats 0\n"+(key==""?"sv_lan 1\n":"sv_lan 0\nsv_setsteamaccount "+key+"\n");
 var raw=Encoding.UTF8.GetBytes(cfg);fs.Write(raw,0,raw.Length);fs.Flush();fs.Close();
 var vacArg=a.Length>6&&a[6]=="insecure"?"-insecure ":"";
-var p=Process.Start(new ProcessStartInfo(exe,"-dedicated "+vacArg+"-console -port "+port+" -maxplayers "+max+" "+(key==""?"-ip 127.0.0.1 ":"")+"+game_type 0 +game_mode 1 +exec "+tag+" +map de_dust2"){WorkingDirectory=dir,UseShellExecute=true,WindowStyle=ProcessWindowStyle.Hidden});
+var p=Process.Start(new ProcessStartInfo(exe,"-dedicated "+vacArg+"-console -port "+port+" -maxplayers "+max+" "+(key==""&&!lan?"-ip 127.0.0.1 ":"")+"+game_type 0 +game_mode 1 +exec "+tag+" +map de_dust2"){WorkingDirectory=dir,UseShellExecute=true,WindowStyle=ProcessWindowStyle.Hidden});
 File.WriteAllText("stamp",p.StartTime.ToUniversalTime().Ticks.ToString());File.WriteAllText("server.pid",p.Id.ToString());for(int i=0;i<90&&!p.HasExited;i++){Thread.Sleep(500);if(File.Exists("loaded."+p.Id)){File.Delete("loaded."+p.Id);break;}}
 }}finally{File.Delete(file);}
 }
 [STAThread]static int Main(string[] a){
 Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
 try{
-if(!File.Exists("settings.json")){MessageBox.Show(Local("请先运行 Setup.cmd。","Run Setup.cmd first."));return 1;}
+
 if(a.Length>0&&a[0]=="keys"){Secrets();return 0;}
 if(a.Length>0&&a[0]=="run"){Launch(a);return 0;}
+if(!GameSetup.Ensure())return 1;
 Environment.SetEnvironmentVariable("HARBOR_WINDOWS_LANG",System.Globalization.CultureInfo.CurrentUICulture.Name);
-Process.Start(new ProcessStartInfo("node.exe","manager.js "+(a.Length>0&&a[0]=="stop"?"stop":a.Length>0&&a[0]=="start"?"start":"open")){UseShellExecute=false,CreateNoWindow=true});
+Process.Start(new ProcessStartInfo(File.Exists("runtime/node.exe")?Path.GetFullPath("runtime/node.exe"):"node.exe","manager.js "+(a.Length>0&&a[0]=="stop"?"stop":a.Length>0&&a[0]=="start"?"start":"open")){UseShellExecute=false,CreateNoWindow=true});
 return 0;
-}catch{if(a.Length==0)MessageBox.Show(Local("无法启动，请检查 Node.js 和项目目录。","Check Node.js and the installation folder."));return 1;}
+}catch{if(a.Length==0)MessageBox.Show(Local("无法启动，请检查游戏路径或重新安装管理器。","Check your game path or reinstall Harbor."));return 1;}
 }
 }

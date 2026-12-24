@@ -29,3 +29,7 @@
 !/Cosmetics/Movement/MovementMenu.cs
 !/Cosmetics/Movement/build.ps1
 !/Duo/Practice.cs
+!/Installer.cs
+!/GameSetup.cs
+!/pack.ps1
+!/app.manifest

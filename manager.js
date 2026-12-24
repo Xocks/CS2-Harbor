@@ -19,6 +19,9 @@ function language(){
  const system=process.env.HARBOR_WINDOWS_LANG||Intl.DateTimeFormat().resolvedOptions().locale
  return ['en','zh'].includes(choice)?choice:/^zh/i.test(system)?'zh':'en'
 }
+function lanAddresses(){
+ return [...new Set(Object.values(os.networkInterfaces()).flat().filter(x=>x&&!x.internal&&x.family==='IPv4'&&/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(x.address)).map(x=>x.address+':'+c.port))]
+}
 function refresh(){list=maps.library(c)}
 function launch(exe,args,hidden=true){let p=cp.spawn(exe,args,{env:{...process.env,HARBOR_LANG:language()},windowsHide:hidden,detached:true,stdio:'ignore'});p.on('error',()=>notice='无法启动 '+path.basename(exe));p.unref();return p}
 function bridge(cmd){
@@ -126,9 +129,9 @@ const useMenu=c.profile==='panorama'
 if(useMenu)check(menuCurrent(),'请先同步饰品服版本或检查鼠标菜单文件')
 await new Promise((resolve,reject)=>{let s=dgram.createSocket('udp4');s.on('error',()=>reject(Error('UDP 端口已占用')));s.bind(c.port,()=>{s.close();resolve()})})
 if(useMenu)await wardrobeDB.start()
-steam=exists('steam.bin')?'等待认证':'未填 GSLT · 本地测试';base={};current={};active='';prev='';info=null;log='';watch=false
+steam=c.lan?'LAN':exists('steam.bin')?'等待认证':'未填 GSLT · 本地测试';base={};current={};active='';prev='';info=null;log='';watch=false
 let old=read('stamp')
-let p=launch('CS2Private.exe',['run',useMenu?menuExe:c.exe,c.name,String(c.port),String(c.max),c.locked?'1':'0',c.vacOff?'insecure':'secure'])
+let p=launch('CS2Private.exe',['run',useMenu?menuExe:c.exe,c.name,String(c.port),String(c.max),c.locked?'1':'0',c.vacOff?'insecure':'secure',c.lan?'lan':'default'])
 for(let i=0;i<180;i++){
 await wait(500)
 if(old!==read('stamp'))pid=+read('server.pid')
@@ -265,7 +268,8 @@ if(['stop','restart','map'].includes(op)&&loading)await cancelLoad()
 switch(op){
 case 'cancel':return cancelLoad()
 case 'language':check(['auto','zh','en'].includes(x),'无效选项');fs.writeFileSync('language.txt',x);return
-case 'state':return {c,stats,info,steam,active,notice:info?.map==='movement_hub'?hubReason:notice,busy,loading:loading?.id,current,queue,failed,publicResult,players,log,token:exists('steam.bin'),pw:exists('room.bin'),manager:Math.round(process.memoryUsage().rss/1048576)}
+case 'lan':check(!busy&&!alive(),'请先停服');c.lan=x==='on';save();return
+case 'state':return {lanIPs:c.lan?lanAddresses():[],c,stats,info,steam,active,notice:info?.map==='movement_hub'?hubReason:notice,busy,loading:loading?.id,current,queue,failed,publicResult,players,log,token:exists('steam.bin'),pw:exists('room.bin'),manager:Math.round(process.memoryUsage().rss/1048576)}
 case 'library':return {list,keys,labels,defaults,editorVersion:3,onlineWardrobe:true,joinCS2:2,pluginCenter:1,pluginTranslate:true}
 case 'pluginList':return plugins.list()
 case 'pluginSearch':return plugins.search(x)
@@ -351,7 +355,9 @@ function open(){
  const helper=path.join(__dirname,'WindowPlacement.exe')
  const track=exists(helper)
  if(track)launch(helper,[id],false)
- launch('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--app='+url+(track?'/#window-'+id:'')],false)
+ const edge=[process.env['ProgramFiles(x86)'],process.env.ProgramFiles,process.env.LOCALAPPDATA].filter(Boolean).map(dir=>path.join(dir,'Microsoft/Edge/Application/msedge.exe')).find(f=>exists(f))
+ if(!edge)return launch(path.join(process.env.SystemRoot,'explorer.exe'),[url],false)
+ launch(edge,['--app='+url+(track?'/#window-'+id:'')],false)
 }
 let action=process.argv[2]||'open'
 const server=http.createServer(async(req,res)=>{

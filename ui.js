@@ -21,7 +21,7 @@ const select=(id,title,opts,v)=>'<label>'+title+'<select id="'+id+'">'+Object.en
 const check=(k,n)=>'<label><input id="'+k+'" type="checkbox" '+(S.c[k]?'checked':'')+'> '+n+'</label>'
 async function api(op,x){let r=await fetch('/api',{method:'POST',headers:{'X-CS2':'local'},body:JSON.stringify({op,x})});let b=await r.json();if(b.error)throw Error(b.error);return b.v}
 function toast(t){clearTimeout(timer);$('#toast').textContent=t;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,4000)}
-function join(){return ['127.0.0.1:'+S.c.port,S.c.remote].map((h,i)=>'<div class="row"><div><small>'+(i?'公网 · 私下分享':'本机直连')+'</small><h3>'+esc(h||'未设置')+'</h3></div>'+bar(btn('copy','复制指令','connect '+h,'',!h),btn('join','启动 CS2 并复制指令',i?'public':'local','primary',!h||!S.info||!!S.busy))+'</div>').join('<hr style="border:0;border-top:1px solid var(--line);margin:15px 0">')}
+function join(){return ['127.0.0.1:'+S.c.port,S.c.remote].slice(0,S.c.lan?1:2).map((h,i)=>'<div class="row"><div><small>'+(i?'公网 · 私下分享':'本机直连')+'</small><h3>'+esc(h||'未设置')+'</h3></div>'+bar(btn('copy','复制指令','connect '+h,'',!h),btn('join','启动 CS2 并复制指令',i?'public':'local','primary',!h||!S.info||!!S.busy))+'</div>').join('<hr style="border:0;border-top:1px solid var(--line);margin:15px 0">')}
 function trainingGroup(m){
 const key=(m.levels?.length?m.levels:[m.map,m.title]).map(v=>String(v||'').split('/').pop().toLowerCase()).find(v=>/^(kz|surf|bhop)_/.test(v))
 return key?({kz:'KZ',surf:'Surf',bhop:'Bhop'})[key.split('_')[0]]:''
@@ -37,11 +37,19 @@ bar(...['KZ','Surf','Bhop'].map(g=>btn('training',g+' 地图',g)),...['!kz','!cp
 bar(btn('copy','复制 radio1','radio1','primary'),btn('copy','复制 radio','radio'),btn('copy','复制 !quick','!quick')))
 }
 
+function partyPanel(){
+ const en=harborEnglish, enabled=S.c.lan
+ const title=en?'Play with friends on LAN':'局域网开黑'
+ const text=enabled?(en?'Start the server, then send the address on your shared LAN. Keep it private. To use Internet hosting, turn LAN off first.':'开服后，把同一局域网的连接指令发给朋友。请勿公开地址。跨网开房请先关闭局域网模式。'):(en?'On the same home network? Enable LAN before starting. No tunnel or token required for this mode.':'和朋友在同一个家庭网络？开服前开启局域网模式，这个模式不使用隧道或令牌。')
+ const action=enabled?(en?'Turn off LAN':'关闭局域网模式'):(en?'Enable LAN':'开启局域网模式')
+ return card(title,'<p translate="no">'+text+'</p>'+bar(btn('lan',action,enabled?'off':'on','',!!S.stats||!!S.busy||!!S.info))+
+   (enabled?(S.lanIPs.length?S.lanIPs.map(h=>bar('<code>connect '+esc(h)+'</code>',btn('copy',en?'Copy for friends':'复制给朋友','connect '+h,'primary',!S.info))).join(''):'<p translate="no">'+(en?'No private IPv4 address found. Check your network.':'未找到内网 IPv4 地址，请检查网络。')+'</p>'):''))
+}
 function overview(){
 let {c,stats:p,info:q}=S,m=q?L.list.find(x=>x.map===q.map||x.levels?.includes(q.map)):L.list.find(x=>x.id===c.map),online=!!p
 return '<article class="hero">'+(m?.cover?'<img src="'+esc(m.cover)+'">':'')+'<div><p translate="no">'+esc(q?.name||c.name)+'</p><h2 translate="no">'+esc(q?(m?.title||q.map):(!p?m?.title||c.map:harborText('等待地图响应')))+'</h2><p>'+esc((c.profile==='panorama'?'饰品服 · !pws'+(q&&trainingGroup({levels:[q.map]})?' · 身法 !kz':''):p?S.active||'原生规则':c.mode)+'　·　'+S.steam+'　·　VAC '+(q?(q.vac?'开':'关'):(c.vacOff?'下次关闭':'下次开启')))+'</p>'+bar(online?btn('restart','重启服务器'):btn('start','启动服务器','','primary'),btn('go','选择地图',1),btn('capacity','调整人数'),online?btn('stop','停止','','danger'):'')+'</div></article>'+
 grid(tile('真人在线',q?q.humans+' / '+q.max:null,q&&q.max!==c.max?'下次开服上限 '+c.max+' 人':q?q.bots+' 个 BOT':'下次开服上限 '+c.max+' 人')+tile('服务器 CPU',p?.cpu!=null?p.cpu+'%':null,p?p.mem+' MiB 工作集':'未运行')+tile('运行时间',p?Math.floor((Date.now()-p.since)/60000)+' 分钟':null,'管理服务 '+S.manager+' MiB')+tile('本地 UDP 查询',q?q.ms+' ms':null,'公网 '+(S.publicResult?S.publicResult.good+'/5 匹配':'未诊断')))+
-(c.profile==='panorama'?movementPanel():'')+card('联机地址',join()+'<p>点击启动会通过 Steam 请求加入所选地址。如提示打开 Steam，请允许。游戏已运行时若未切服，在 CS2 控制台粘贴并回车。免密地址请勿公开发布。</p>'+bar(btn('copy','复制朋友邀请',harborEnglish?'In the CS2 console, enter connect '+c.remote+'\n'+(c.locked?'Password sent separately.':'No password needed.'):'打开 CS2 控制台，输入 connect '+c.remote+(c.locked?'，密码另发。':'，无需密码。'),'primary',!c.remote),btn('probe','公网诊断')))+card('快捷命令',quick())}
+partyPanel()+(c.profile==='panorama'?movementPanel():'')+card('联机地址',join()+'<p>点击启动会通过 Steam 请求加入所选地址。如提示打开 Steam，请允许。游戏已运行时若未切服，在 CS2 控制台粘贴并回车。免密地址请勿公开发布。</p>'+bar(btn('copy','复制朋友邀请',harborEnglish?'In the CS2 console, enter connect '+c.remote+'\n'+(c.locked?'Password sent separately.':'No password needed.'):'打开 CS2 控制台，输入 connect '+c.remote+(c.locked?'，密码另发。':'，无需密码。'),'primary',!c.remote||c.lan),btn('probe','公网诊断','','',c.lan)))+card('快捷命令',quick())}
 function library(){return card('地图库 · '+L.list.length+' 项',bar('<input class="grow" id="link" placeholder="粘贴工坊地图、合集链接或数字 ID">',btn('add','导入','','primary'),btn('metadata','刷新资料'))+bar('<input id="search" class="grow" placeholder="搜索地图名称或 ID" value="'+esc(search)+'">',btn('random','随机地图'),btn('clear','清空队列'))+'<p>原生下载会切图。队列在无人时逐张加载，首次下载可能较慢。已订阅状态以 Steam 为准。</p><p id="queue"></p>')+bar(...['全部','KZ','Surf','Bhop','Movement Hub','官方地图','本机工坊','已导入','服务端已安装','收藏','最近'].map(n=>btn('tab',n,n,tab===n?'selected':'')))+(tab==='Movement Hub'?card('Movement Hub · 身法大厅','<p>原版中转图使用的 map_workshop 在独立服不存在。请直接选择子图，或返回 Dust II。子图不继承原版菜单。</p>'+bar(btn('map',S.stats?'返回 Dust II':'设为 Dust II','de_dust2','primary'),btn('copy','复制合集链接','https://steamcommunity.com/sharedfiles/filedetails/?id=3814620609'))):'')+'<div class="grid" id="maps"></div>'}
 function filtered(){let c=S.c,a=L.list.filter(m=>({'全部':true,'KZ':trainingGroup(m)==='KZ','Surf':trainingGroup(m)==='Surf','Bhop':trainingGroup(m)==='Bhop','Movement Hub':movement.includes(m.id)||!!trainingGroup(m),'官方地图':m.official,'本机工坊':m.client,'服务端已安装':m.installed,'已导入':c.ids.includes(m.id),'收藏':c.fav.includes(m.id),'最近':c.recent.includes(m.id)})[tab]&&(m.id+' '+m.title+' '+m.map).toLowerCase().includes(search.toLowerCase()))
 if(tab==='最近')a.sort((a,b)=>c.recent.indexOf(a.id)-c.recent.indexOf(b.id));return a}
@@ -504,6 +512,7 @@ else if(page===8&&!!(prior.stats||prior.info||prior.busy)!==!!(S.stats||S.info||
 else if(page===5)displayLog()
 else if(page===1&&$('#queue'))$('#queue').textContent='等待队列　'+(S.queue.join(' → ')||'空')}
 async function act(a,x=''){
+if(a==='lan'&&x==='on'&&!window.confirm(harborEnglish?'Allow LAN connections on the next start? Use only on trusted networks. Harbor does not change your firewall.':'下次开服允许局域网连接？请仅在可信网络开启。管理器不会修改防火墙。'))return
 if(a.startsWith('pc-'))return pluginAct(a.slice(3),x)
 if(a==='go'&&+x===8){
  page=8;window.scrollTo(0,0);render()

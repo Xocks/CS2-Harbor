@@ -1,8 +1,27 @@
-# CS2 Harbor · Private Server Manager for Windows
+# CS2 Harbor · Host a private CS2 match with friends
 
-**English** · [简体中文教程](README.zh-CN.md)
+**English** · [简体中文教程](README.zh-CN.md) · [Download for Windows x64](https://github.com/Xocks/CS2-Harbor/releases/latest/download/CS2-Harbor-Setup-x64.exe) · [Release notes and SHA-256](https://github.com/Xocks/CS2-Harbor/releases/latest)
 
-Host a Counter-Strike 2 match from a Windows desktop. Pick a map, tune a game mode, check who is online and copy an invitation from the same local window.
+**One friend hosts. Everyone else joins from CS2.** Settle a 1v1 with Desert Eagles, run a 2v2 after work or try low-gravity knives on a Workshop map. Pick a map, apply a preset and copy the join command in one window. Only the host installs Harbor.
+
+If Harbor gets your group together for a match, **⭐ Star this repository** to find it again next game night. [Report issues or suggest a mode](https://github.com/Xocks/CS2-Harbor/issues) with private addresses, accounts and credentials removed.
+
+## Host your first match
+
+1. **Install.** Run the Windows x64 installer on a Windows 10/11 PC with Steam and CS2 installed. Confirm to create a desktop shortcut and open Harbor. The installer bundles Node.js. Native mode requires no separate database, plugin framework or tunnel service. The installer is unsigned.
+2. **Find CS2.** Harbor searches Steam libraries automatically. If prompted, select `game\bin\win64\cs2.exe` in your game folder. The interface follows the Windows display language. Switch between System, 简体中文 and English in the sidebar.
+3. **Choose who can join.** On a trusted home network, select **Overview → Enable LAN** before starting. For solo practice, keep the defaults. For friends on other networks, follow the Internet instructions below.
+4. **Start and invite.** Select **Start server** and wait for a map and UDP response. Defaults are Dust II, 10 players and UDP 27015. On LAN, select **Copy for friends**. Friends paste the full `connect` command into the CS2 developer console. Choose the address on your shared network if multiple adapters appear. The host can select **Launch CS2 and copy command** or enter `connect 127.0.0.1:27015`.
+5. **Play another mode.** Choose a 1v1, 2v2 or low-gravity preset in **Modes**. Reapply it after switching Workshop maps. If LAN play fails, check that both computers share the network, guest isolation is off and game UDP traffic can reach the host. Harbor does not change firewall rules.
+
+| Session | What the host needs |
+| --- | --- |
+| Solo practice | Defaults to loopback without a login token |
+| Same LAN | LAN mode uses `sv_lan 1` and skips the token. Verify connectivity on your network |
+| Across the Internet | Your own GSLT and reachable UDP endpoint. Harbor does not provide a relay |
+| Cosmetics or movement plugins | Optional server components described below |
+
+## Features
 
 | Workspace | What you can do |
 | --- | --- |
@@ -13,18 +32,12 @@ Host a Counter-Strike 2 match from a Windows desktop. Pick a map, tune a game mo
 | Network | Compare the public endpoint with the local server and view optional SakuraFrp routes |
 | Optional modules | Browse plugins, manage cosmetics, save checkpoints and time movement practice |
 
-## First run
+## Invite friends over the Internet
 
-1. Use 64-bit Windows with Steam, CS2, Microsoft Edge, Node.js 22 or 24 on PATH and the .NET Framework 4.x compiler. No npm packages are required.
-2. Download **Code → Download ZIP** and extract to a writable folder outside the game directory. Use the same drive as CS2 if you plan to use the optional isolated server.
-3. Run **Setup.cmd**. It compiles three local helpers and checks JavaScript syntax. Press Enter for the standard Steam path or paste the full path ending in `game\bin\win64\cs2.exe`. To find it, browse CS2's installed files through Steam. Setup preserves existing settings.
-4. Open **CS2Private.exe**. If Edge does not open automatically, visit [the local manager](http://127.0.0.1:32731/) after launching it. The first launch follows the Windows display language. Chinese uses Simplified Chinese and other languages use English. Choose **System / 简体中文 / English** in the sidebar at any time. Save edits before switching. The choice persists in `language.txt`.
-5. In **Overview**, select **Start server** and wait for the map name and UDP response. The initial configuration uses Dust II, 10 slots, UDP 27015 and native mode. Without a Steam game server login token (GSLT), the launcher binds to loopback for local play.
-6. Select **Launch CS2 and copy command** or enter `connect 127.0.0.1:27015` in the CS2 console. If Steam is installed elsewhere, use the console method.
+Turn LAN off before starting the server.
 
-## Invite friends
 
-- Stop the server. Open **Settings → Manage credentials** and enter your own App ID 730 GSLT in the Windows dialog. An optional room password uses 8–32 letters, digits, underscores or hyphens. Enable **Require password** separately and save settings.
+- Stop the server. Open **Settings → Manage credentials** and enter your own App ID 730 game server login token (GSLT) in the Windows dialog. An optional room password uses 8–32 letters, digits, underscores or hyphens. Enable **Require password** separately and save settings.
 - Configure your own reachable game UDP endpoint. Enter its `host:port` under **Public address**, save and start the server. Keep the TCP manager port **32731** and database private.
 - Use **Network** to check the default endpoint. A match means the server name and map responded. Ask a friend to confirm actual gameplay. Use **Copy invite** and send the password separately.
 
@@ -33,6 +46,12 @@ Host a Counter-Strike 2 match from a Windows desktop. Pick a map, tune a game mo
 In **Maps**, import a public CS2 Workshop link or ID. The initial download can switch maps. The queue runs while the server is empty. Choose a playable submap instead of the Movement Hub lobby. After loading a Workshop map, apply the desired preset manually in **Modes**. Save a copy before overwriting a preset. **Restore map defaults** uses the initial values captured for that map.
 
 Closing the window leaves the manager running. Use **Stop**, then **Settings → Exit manager service** before updating. Back up local data separately. **Back up settings** covers manager settings only. To change the game path, exit the service, move `settings.json` to a private backup and run setup again.
+
+## Install location and source builds
+
+The installer uses `%LOCALAPPDATA%\Programs\CS2 Harbor`. Open the desktop shortcut to return. If the window fails to appear, visit [the local manager](http://127.0.0.1:32731/) after starting the app. To remove Harbor, stop the server, exit the manager, back up any settings or database you need, then remove the installation folder and shortcut.
+
+Developers can download the source ZIP and run `Setup.cmd` with Node.js 22 or 24 on PATH and the .NET Framework 4.x compiler. To build the installer, use PowerShell 7 and `./pack.ps1` with a signed x64 Node.js distribution. It downloads the matching Node license. For optional server extensions, use the source tree on the same drive as CS2.
 
 ## Optional integrations
 
