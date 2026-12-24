@@ -14,7 +14,7 @@ Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/nodejs/nod
 if((Get-Item $license).Length -lt 10000){throw 'Incomplete Node.js license'}
 $files=@('CS2Private.exe','Bridge.exe','WindowPlacement.exe','index.html','ui.js','ui.css','language.js','en.js',
  'manager.js','plugins.js','plugin-unpack.ps1','maps.js','modes.js','join.js','sakura.js',
- 'Cosmetics/database.js','Cosmetics/sync.js','README.md','README.zh-CN.md')
+ 'Cosmetics/database.js','Cosmetics/sync.js','README.md','README.zh-CN.md','README.en.md')
 $payload=Join-Path $out 'Harbor.zip'
 $stream=[IO.File]::Open($payload,[IO.FileMode]::Create)
 $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create)

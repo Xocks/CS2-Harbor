@@ -1,6 +1,6 @@
 # CS2 Harbor · 和朋友开黑的 CS2 私人服管理器
 
-**简体中文** · [English](README.md) · [下载 Windows x64 安装包](https://github.com/Xocks/CS2-Harbor/releases/latest/download/CS2-Harbor-Setup-x64.exe) · [版本说明与校验值](https://github.com/Xocks/CS2-Harbor/releases/latest)
+**简体中文** · [English](README.en.md) · [下载 Windows x64 安装包](https://github.com/Xocks/CS2-Harbor/releases/latest/download/CS2-Harbor-Setup-x64.exe) · [版本说明与校验值](https://github.com/Xocks/CS2-Harbor/releases/latest)
 
 **房主开一台电脑，朋友用 CS2 加入。** 两个人想打沙鹰单挑，四个人想练 2v2，或者今晚就想换几张工坊图玩低重力刀战，都可以在一个窗口里选图、改规则、发邀请。只需要房主安装 Harbor，朋友不用装管理器。
 
