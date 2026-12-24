@@ -2,6 +2,8 @@
 
 **简体中文** · [English](README.en.md) · [下载 Windows x64 安装包](https://github.com/Xocks/CS2-Harbor/releases/latest/download/CS2-Harbor-Setup-x64.exe) · [版本说明与校验值](https://github.com/Xocks/CS2-Harbor/releases/latest)
 
+[个人技能插件 PlayerAbilities（需另装）](https://github.com/Xocks/CS2-PlayerAbilities) · [开发日志](CHANGELOG.md)
+
 **房主开一台电脑，朋友用 CS2 加入。** 两个人想打沙鹰单挑，四个人想练 2v2，或者今晚就想换几张工坊图玩低重力刀战，都可以在一个窗口里选图、改规则、发邀请。只需要房主安装 Harbor，朋友不用装管理器。
 
 如果 Harbor 帮你们顺利开了一局，欢迎在仓库右上角点个 **⭐ Star**，下次组局也方便找到它。[反馈问题或推荐玩法](https://github.com/Xocks/CS2-Harbor/issues) 前，请先删掉日志和截图中的地址、账号及凭据。

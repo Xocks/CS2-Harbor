@@ -2,6 +2,8 @@
 
 **[下载 Windows 安装包](https://github.com/Xocks/CS2-Harbor/releases/latest/download/CS2-Harbor-Setup-x64.exe)　·　[中文教程](README.zh-CN.md)　·　[English guide](README.en.md)**
 
+[独立插件 · PlayerAbilities](https://github.com/Xocks/CS2-PlayerAbilities)（需另装 / separate install） · [开发日志 / Changelog](CHANGELOG.md)
+
 🌐 **[自动识别语言的下载页 · Download in your language](https://xocks.github.io/CS2-Harbor/)**
 
 **房主装一次，朋友直接用 CS2 加入。** 两个人单挑，四个人打 2v2，或是临时换张工坊图玩低重力刀战。房主选好地图和规则，把连接指令发到群里就能约朋友开黑。

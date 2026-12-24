@@ -2,6 +2,8 @@
 
 **English** · [简体中文教程](README.zh-CN.md) · [Download for Windows x64](https://github.com/Xocks/CS2-Harbor/releases/latest/download/CS2-Harbor-Setup-x64.exe) · [Release notes and SHA-256](https://github.com/Xocks/CS2-Harbor/releases/latest)
 
+[PlayerAbilities plugin (separate install)](https://github.com/Xocks/CS2-PlayerAbilities) · [Development notes](CHANGELOG.md#english)
+
 **One friend hosts. Everyone else joins from CS2.** Settle a 1v1 with Desert Eagles, run a 2v2 after work or try low-gravity knives on a Workshop map. Pick a map, apply a preset and copy the join command in one window. Only the host installs Harbor.
 
 If Harbor gets your group together for a match, **⭐ Star this repository** to find it again next game night. [Report issues or suggest a mode](https://github.com/Xocks/CS2-Harbor/issues) with private addresses, accounts and credentials removed.
