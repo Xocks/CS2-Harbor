@@ -4,6 +4,8 @@
 
 [个人技能插件 PlayerAbilities（需另装）](https://github.com/Xocks/CS2-PlayerAbilities) · [开发日志](CHANGELOG.md)
 
+**个人技能面板**　1.1.0 已内置面板。准备好下方的隔离饰品服后，停服，在插件中心导入 [PlayerAbilities-0.5.0.zip](https://github.com/Xocks/CS2-PlayerAbilities/releases/download/v0.5.0/PlayerAbilities-0.5.0.zip)。开服后从「玩家管理 → 打开技能面板」进入，选择在线玩家、勾选技能并应用。升级前请关闭面板并退出管理服务。
+
 **房主开一台电脑，朋友用 CS2 加入。** 两个人想打沙鹰单挑，四个人想练 2v2，或者今晚就想换几张工坊图玩低重力刀战，都可以在一个窗口里选图、改规则、发邀请。只需要房主安装 Harbor，朋友不用装管理器。
 
 如果 Harbor 帮你们顺利开了一局，欢迎在仓库右上角点个 **⭐ Star**，下次组局也方便找到它。[反馈问题或推荐玩法](https://github.com/Xocks/CS2-Harbor/issues) 前，请先删掉日志和截图中的地址、账号及凭据。

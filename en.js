@@ -1,5 +1,7 @@
 'use strict'
 const harborStrings = {
+  "打开技能面板":"Open ability manager","下载服务端插件":"Download server plugin","未找到技能面板，请更新管理器":"Manager missing. Update Harbor.",
+  "仅用于饰品服。先停服，在插件中心导入 PlayerAbilities-0.5.0.zip，再开服使用面板。":"Cosmetics server only. Stop the server, import PlayerAbilities-0.5.0.zip in Plugin Center and start the server.",
   "局域网开黑":"Play with friends on LAN", "关闭局域网模式":"Turn off LAN", "开启局域网模式":"Enable LAN", "复制给朋友":"Copy for friends",
   "点击启动会通过 Steam 请求加入所选地址。如提示打开 Steam，请允许。游戏已运行时若未切服，在 CS2 控制台粘贴并回车。免密地址请勿公开发布。": "Launch opens Steam. Allow the prompt if asked. If CS2 stays on the current server, paste the copied command into the console and press Enter. Share the address privately.",
   "只映射游戏 UDP。不要映射 TCP 管理端口。下方只诊断设置中的默认地址。查询响应与本机地图及服名比对，结果不代表游戏内延迟。": "Forward only the game UDP port. Keep the TCP manager local. This check compares the default address with the local server name and map. It does not measure in-game ping.",

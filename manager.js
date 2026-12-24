@@ -271,6 +271,13 @@ case 'language':check(['auto','zh','en'].includes(x),'无效选项');fs.writeFil
 case 'lan':check(!busy&&!alive(),'请先停服');c.lan=x==='on';save();return
 case 'state':return {lanIPs:c.lan?lanAddresses():[],c,stats,info,steam,active,notice:info?.map==='movement_hub'?hubReason:notice,busy,loading:loading?.id,current,queue,failed,publicResult,players,log,token:exists('steam.bin'),pw:exists('room.bin'),manager:Math.round(process.memoryUsage().rss/1048576)}
 case 'library':return {list,keys,labels,defaults,editorVersion:3,onlineWardrobe:true,joinCS2:2,pluginCenter:1,pluginTranslate:true}
+case 'abilityPanel':{
+ const exe=path.join(__dirname,'PlayerAbilitiesManager.exe')
+ const dir=path.join(menuRoot,'csgo/addons/counterstrikesharp/plugins/PlayerAbilities')
+ check(exists(exe),'未找到技能面板，请更新管理器')
+ launch(exe,[dir],false)
+ return
+}
 case 'pluginList':return plugins.list()
 case 'pluginSearch':return plugins.search(x)
 case 'pluginTranslate':return plugins.translate(x)

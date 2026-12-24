@@ -131,7 +131,11 @@ document.addEventListener('input',e=>{
  $('#editCount').textContent=Object.keys(edits).length+' 项已修改'
 })
 
-function playersView(){return card('在线玩家',bar(btn('players','刷新玩家','','primary'),btn('cmd','加一名 T','bot_add_t'),btn('cmd','加一名 CT','bot_add_ct'),btn('cmd','清空 BOT','bot_kick'))+'<p>第一列是玩家编号，末尾是名称。操作前请刷新并核对玩家。</p>'+(S.players.length?'':'<p>点击「刷新玩家」读取在线名单，每名玩家下方可选择「踢出」或「封禁 30 分钟」。</p>')+S.players.map(l=>'<pre>'+esc(l)+'</pre>'+bar(btn('kick','踢出',l.trim().split(/\s+/)[0],'danger'),btn('ban','封禁 30 分钟',l.trim().split(/\s+/)[0],'danger'))).join('')+bar(btn('cmd','封禁列表','listid'),btn('unban','解除封禁')))}
+function playersView(){
+ const panel=card('PlayerAbilities · 0.5.0',bar(btn('abilityPanel','打开技能面板','','primary'),
+ '<a href="https://github.com/Xocks/CS2-PlayerAbilities/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer">下载服务端插件</a>')+
+ '<p>仅用于饰品服。先停服，在插件中心导入 PlayerAbilities-0.5.0.zip，再开服使用面板。</p>')
+ return panel+card('在线玩家',bar(btn('players','刷新玩家','','primary'),btn('cmd','加一名 T','bot_add_t'),btn('cmd','加一名 CT','bot_add_ct'),btn('cmd','清空 BOT','bot_kick'))+'<p>第一列是玩家编号，末尾是名称。操作前请刷新并核对玩家。</p>'+(S.players.length?'':'<p>点击「刷新玩家」读取在线名单，每名玩家下方可选择「踢出」或「封禁 30 分钟」。</p>')+S.players.map(l=>'<pre>'+esc(l)+'</pre>'+bar(btn('kick','踢出',l.trim().split(/\s+/)[0],'danger'),btn('ban','封禁 30 分钟',l.trim().split(/\s+/)[0],'danger'))).join('')+bar(btn('cmd','封禁列表','listid'),btn('unban','解除封禁')))}
 let routes=null,routeGroup='area',routeFilter='全部',routeBusy=false
 function routeBox(){
  const data=routes?.port===S.c.port?routes:null
@@ -512,6 +516,7 @@ else if(page===8&&!!(prior.stats||prior.info||prior.busy)!==!!(S.stats||S.info||
 else if(page===5)displayLog()
 else if(page===1&&$('#queue'))$('#queue').textContent='等待队列　'+(S.queue.join(' → ')||'空')}
 async function act(a,x=''){
+if(a==='abilityPanel')return api('abilityPanel')
 if(a==='lan'&&x==='on'&&!window.confirm(harborEnglish?'Allow LAN connections on the next start? Use only on trusted networks. Harbor does not change your firewall.':'下次开服允许局域网连接？请仅在可信网络开启。管理器不会修改防火墙。'))return
 if(a.startsWith('pc-'))return pluginAct(a.slice(3),x)
 if(a==='go'&&+x===8){

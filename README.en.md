@@ -4,6 +4,8 @@
 
 [PlayerAbilities plugin (separate install)](https://github.com/Xocks/CS2-PlayerAbilities) · [Development notes](CHANGELOG.md#english)
 
+**Ability manager** is included in 1.1.0. Prepare the optional cosmetics server below, stop it and import [PlayerAbilities-0.5.0.zip](https://github.com/Xocks/CS2-PlayerAbilities/releases/download/v0.5.0/PlayerAbilities-0.5.0.zip) in Plugin Center. Start the server, open Players → Open ability manager, select a player and apply abilities. Close the panel and exit the manager service before upgrading.
+
 **One friend hosts. Everyone else joins from CS2.** Settle a 1v1 with Desert Eagles, run a 2v2 after work or try low-gravity knives on a Workshop map. Pick a map, apply a preset and copy the join command in one window. Only the host installs Harbor.
 
 If Harbor gets your group together for a match, **⭐ Star this repository** to find it again next game night. [Report issues or suggest a mode](https://github.com/Xocks/CS2-Harbor/issues) with private addresses, accounts and credentials removed.
