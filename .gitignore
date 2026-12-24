@@ -33,3 +33,7 @@
 !/GameSetup.cs
 !/pack.ps1
 !/app.manifest
+!/README.en.md
+!/docs/
+!/docs/index.html
+!/docs/.nojekyll
